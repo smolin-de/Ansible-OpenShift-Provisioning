@@ -1,0 +1,44 @@
+---
+- name: Debug variable issue
+  ansible.builtin.debug:
+    var: param_control_node
+
+- name: Delete control node from OCP cluster and print command output
+  tags: delete_control_node
+  delegate_to: "{{ groups['bastion'][0] }}"
+  block:
+    - name: Delete control node from OCP cluster
+      ansible.builtin.shell: |
+        set -o pipefail
+        if ! oc get nodes --no-headers=true | grep "^{{ param_control_node.vm_hostname | lower }}" ; then
+            echo "INFO: Node '{{ param_control_node.vm_hostname }}' not found or is already deleted"
+            exit 0
+        fi
+        NODE=$(oc get nodes --no-headers=true | grep "^{{ param_control_node.vm_hostname | lower }}" | cut -f 1 -d " ")
+        oc adm cordon "${NODE}"
+        oc adm drain "${NODE}" --force --delete-emptydir-data --ignore-daemonsets --timeout=30s
+        oc delete nodes "${NODE}"
+      register: cmd_output
+
+    - name: Print cmd output
+      ansible.builtin.debug:
+        var: cmd_output.stdout_lines
+
+- name: Delete control node VM on KVM host (if exists) and print command output
+  tags: delete_control_node
+  when:
+    - param_control_node.vm_name is defined
+    - param_control_node.vm_name | length > 0
+  block:
+    - name: Delete control node VM on KVM host
+      ansible.builtin.shell: |
+        set -o pipefail
+        virsh destroy {{ param_control_node.vm_name }} || true
+        virsh undefine {{ param_control_node.vm_name }} --remove-all-storage --nvram || true
+      register: cmd_output
+      remote_user: "{{ param_control_node.host_user }}"
+      delegate_to: "{{ param_control_node.hostname | default('foo') }}"
+
+    - name: Print cmd output
+      ansible.builtin.debug:
+        var: cmd_output.stdout_lines

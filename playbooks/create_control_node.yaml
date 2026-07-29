@@ -96,30 +96,11 @@
         # Assume all images have same download location
         rhcos_download_url: "{{ (_rhcos_rootfs_dl_url.stdout | replace(rhcos_live_rootfs, '')) }}"
 
-    - name: If not available, download Red Hat CoreOS files to HMC ftp server
-      when: day2_control_node.lpar_name[0] is defined
-      ansible.builtin.get_url:
-        url: "{{ item.baseurl }}{{ item.file }}"
-        dest: "~/ftp/images/{{ item.file }}"
-        mode: "0644"
-      loop:
-        - { baseurl: "{{ rhcos_download_url }}", file: "{{ rhcos_live_initrd }}" }
-        - { baseurl: "{{ rhcos_download_url }}", file: "{{ rhcos_live_kernel }}" }
-#       - { baseurl: "{{ rhcos_download_url }}", file: "{{ rhcos_live_iso }}" }
-      register: cmd_output
-      remote_user: "{{ env.systems.hmc_ftp_server.user }}"
-      delegate_to: "{{ env.systems.hmc_ftp_server.ip }}"
-
   roles:
-    # # Delete control node, if it already exists
-    # - role: haproxy_update
-    #   when: env.bastion.options.loadbalancer.on_bastion
-    #   param_haproxy_cmd: delete
-    #   param_haproxy_hostname: "{{ day2_control_node.vm_hostname }}"
-    #   param_haproxy_ip: "{{ day2_control_node.ip }}"
-    # - role: delete_control_node
-    #   # Some tasks will be delegated to the bastion host and target KVM host
-    #   param_control_node: "{{ day2_control_node }}"
+    - role: common
+    - role: delete_control_node
+      vars:
+        param_control_node: "{{ day2_control_node }}"
 
     - role: print_node_status
     - role: update_ignition_files
