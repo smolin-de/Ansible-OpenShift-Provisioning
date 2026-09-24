@@ -1,20 +1,16 @@
 ---
 
-- name: Set up macvtap bridge configuration xml from template to KVM host
-  tags: macvtap
-  community.libvirt.virt_net:
-    command: define
-    name: "{{ env.vnet_name }}"
-    xml: "{{ lookup('template', 'macvtap.xml.j2') }}"
-
-- name: Start macvtap bridge
-  tags: macvtap
-  community.libvirt.virt_net:
-    command: start
-    name: "{{ env.vnet_name }}"
-
-- name: Set macvtap bridge to autostart
-  tags: macvtap
-  community.libvirt.virt_net:
-    autostart: yes
-    name: "{{ env.vnet_name }}"
+- name: Create storage pool, if not exists
+  tags: macvtap, pool
+  ansible.builtin.shell: |
+    set -o pipefail
+    NAME="{{ env.vnet_name }}"
+    if ! virsh pool-list --all | grep -q "^ ${NAME}-vdisk." ; then
+      virsh pool-define-as ${NAME}-vdisk dir - - - - "/var/lib/libvirt/images/${NAME}"
+      virsh pool-build ${NAME}-vdisk
+      virsh pool-start ${NAME}-vdisk
+      virsh pool-autostart ${NAME}-vdisk
+      virsh pool-list
+    fi
+  register: cmd_output
+  changed_when: "'Pool ' in cmd_output.stdout"

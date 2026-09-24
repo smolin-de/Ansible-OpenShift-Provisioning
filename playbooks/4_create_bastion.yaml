@@ -18,6 +18,7 @@
               virsh pool-list
             fi
           register: cmd_output
+          changed_when: "'Pool ' in cmd_output.stdout"
 
         - name: Print above cmd output
           when: ("Pool " in cmd_output.stdout_lines | join)
