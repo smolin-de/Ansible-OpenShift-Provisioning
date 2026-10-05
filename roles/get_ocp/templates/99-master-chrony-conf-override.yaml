@@ -13,7 +13,7 @@ spec:
       files:
         - contents:
             compression: gzip
-            source: data:;base64,H4sIAAAAAAAC/3RS0Y4TMQx8z1eM1BeQuGzLCSHdG+IZOInjA9ysdzfXJF453luVr0fplnIg8RhnPB7PeIcflTEvxxQDKusLa8WgkmETYxZJvtjsRUfMKs8czLsdHhNTZQQpNfaseJZYYhlvPXgzmc31oevWdfWvWboG9ZPl9NY7t8PTxPhCYYqF8VnKEEd8m1nJRJGp0MgVNsWKISZ2m0BwZroblO6OPiQJJx+P2QfJiMdFq/0Fo1z/B3PVlGzJK8dxMuxdr3GwNgjdC2mX4rELk0o5d5cfpxbquQSX6cTVeMZhj3t3jKUPuae+V64Vh/cf/d7v/eHfj4eHgzvxeeNnC1duf+JzdUFyptKf+IyDG7k0C/hP0RUJKXKxJKNLMoaJysjY+w/t1Ue9Kpbxytq83fxclC+5BCmmkjAnKowifXNWtsxBFUkCJXx9evx9Bm6HQRSUEoLkebFr1zvwCxfEodGeQdrqhljQzMEabQIVt8MyV1Om/Ir0kvmnlGS9FLedQCE0g25nt0kpbKvoyTu64Cklt8P3i1yLmW8q2vA2ue0df3LftqINUmXRwN5thNe4cQ/ReaLifgUAAP//mc/iqv0CAAA=
+            source: data:;base64,H4sIAAAAAAAC/3RS3W7UPBC991McaW++T6LOLhVC6h3iGqhEeYBZZ5K4a3ui8aTR8vTIyVIVJC7jOXPm/OSAH5UxL+cUAyrrC2vFoJJhE2MWSb7Y7EVHzCrPHMy7Ax4TU2UEKTX2rHiWWGIZX3fw32Q214euW9fVv2XpGtRPltP/3rkDnibGFwpTLIzPUoY44tvMSiaKTIVGrrApVgwxsdsFgjPT3aB0d/YhSbj4eM4+SEY8L1rtDxjl+i+Yq6ZkS145jpPh6HqNg7VD6F5IuxTPXZhUyrXbJk4t1GsJLtOFq/GM0xH37hxLH3JPfa9cK07vP/qjP/rT34OHh5O78HXnZws3bn/ha3VFQopcLMnokoxhojIyjv5D++qj3hTJeNtq2e15Lcpb7kGKqSTMiQqjSN+Sk71TUEWSQAlfnx5/1+wOGERBKSFInhe7bb0Dv3BBHBrtFaTt3RALmnms0SZQcQcsczVlym9It04/pSTr9rh7AoXQAnj9rXYphW0VvXhHG55Scgd83+RazPyqoh1vl5vv+JP75op2SJVFA3u3E97qxD1E54mK+xUAAP//4zGKyt0CAAA=
           mode: 420
           overwrite: true
           path: /etc/chrony.conf

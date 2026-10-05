@@ -13,7 +13,7 @@ spec:
       files:
         - contents:
             compression: gzip
-            source: data:;base64,H4sIAAAAAAAC/3SQz0rEQAzG73mKgOedtooIe/UsXnyBNJPOhM6fJTO70reXakEU9ph8P34J3wN+RME34qhF8LWWRQO+X8SoV8NMhYI07FEbLprEQRO7iaFkodNidJodp8qr0zk7rhl1vlrrfzDK7R4GrRv1a/4UDbHjCN506fslHG5kQ9J54Gi1bMN3Ata5bYUh0yqtywWnEZ9g1uI5e/LepDWcHl/c6EY3/Q/O5wlW2X780vlwu1W2BlxzpuJX2XCCIGXvQH6XUConldJTDZBq4EglCI7ueZ+82vFxDYcVvgIAAP//iL0SX1wBAAA=
+            source: data:;base64,H4sIAAAAAAAC/3SOzUrEQAyA7/MUAc87bRUR9upZvPgCaZrOhM7PkmRX+vay2ouCx/B9+ZIH+MgMb0hZGsNrb6skeL+woneFig0TG3gWg1UKx2CsN1bgynhaFU9zpNJpizLXSL2CzFc1/6Vhtf+0YK7o1/rJkrLDGBaV1e+XYLihDkXmgbL2tg/fJKiT7Y1CxY3N+QLTCE9hlrZQXXBZlM1genyJYxzj9Becz1PYeP/ps9PRjhvvFlqnIty89BRKT5SxJYYxPt+nRfT4qKdjK3wFAAD//z1sZAE8AQAA
           mode: 420
           overwrite: true
           path: /etc/chrony.conf
