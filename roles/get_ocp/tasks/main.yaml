@@ -141,6 +141,16 @@
     replace: ": false"
   when: (env.cluster.nodes.compute.hostname | default('')) | length > 0
 
+- name: Add machine config for chrony service
+  tags: get_ocp
+  ansible.builtin.template:
+    src: "{{ item }}"
+    dest: "/root/ocpinst/manifests/{{ item }}"
+    mode: "0644"
+  loop:
+    - 99-master-chrony-conf-override.yaml
+    - 99-worker-chrony-conf-override.yaml
+
 - name: Add machine config files for control and compute, if defined
   tags: get_ocp
   ansible.builtin.template:
