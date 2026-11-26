@@ -6,5 +6,6 @@
 - import_playbook: 3_setup_kvm_host.yaml
 - import_playbook: 4_create_bastion.yaml
 - import_playbook: 5_setup_bastion.yaml
+- import_playbook: 5b_setup_bastion_test_env.yaml
 - import_playbook: 6_create_nodes.yaml
 - import_playbook: 7_ocp_verification.yaml

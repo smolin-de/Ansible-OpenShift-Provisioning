@@ -28,7 +28,7 @@
 # Prepare and then create the temporary bootstrap node and the control nodes
 - name: 6 create nodes - prepare KVM guests
   hosts: kvm_host
-  gather_facts: false
+  #gather_facts: false
   roles:
     # Delete control, compute and infra nodes, if exists
     - delete_kvm_nodes
@@ -76,7 +76,7 @@
 
 - name: 6 create nodes - create bootstrap KVM node
   hosts: kvm_host_bootstrap
-  gather_facts: false
+  #gather_facts: false
   roles:
     - common
     - role: create_bootstrap

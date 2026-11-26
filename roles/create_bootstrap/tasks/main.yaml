@@ -1,7 +1,7 @@
 ---
 
 # Always creates a new bootstrap VM
-- name: Start bootstrap installation
+- name: Create bootstrap VM node
   tags: create_bootstrap
   ansible.builtin.shell: |
     virsh destroy {{ env.cluster.nodes.bootstrap.vm_name }} || true

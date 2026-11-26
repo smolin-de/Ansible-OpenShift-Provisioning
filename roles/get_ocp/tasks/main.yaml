@@ -115,8 +115,16 @@
 
 - name: Capture OCP public key
   tags: get_ocp
-  ansible.builtin.command: cat /root/.ssh/id_rsa.pub
-  register: ocp_pub_key
+  block:
+    - name: Capture ed25519 public key
+      ansible.builtin.command: cat /root/.ssh/id_ed25519.pub
+      register: ocp_pub_key
+      changed_when: false
+  rescue:
+    - name: Fallback to capture RSA public key
+      ansible.builtin.command: cat /root/.ssh/id_rsa.pub
+      register: ocp_pub_key
+      changed_when: false
 
 - name: Place SSH key in install-config
   tags: get_ocp
